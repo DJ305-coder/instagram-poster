@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Swap two variables without a temp",
+    "lang": "python",
+    "code": "a, b = 1, 2\na, b = b, a\nprint(a, b)  # 2 1",
+    "caption": "Python lets you swap values in one line using tuple unpacking. No temp variable needed.",
+    "hashtags": "#python #pythontips #coding #programming #developer"
+  },
+  {
+    "title": "Debug faster with f-string =",
+    "lang": "python",
+    "code": "x = 42\nname = \"Datta\"\nprint(f\"{x=}\")\nprint(f\"{name=}\")",
+    "caption": "Add = after a variable inside an f-string and Python prints both the name and the value. Great for quick debugging.",
+    "hashtags": "#python #debugging #pythontips #coding #programming"
+  },
+  {
+    "title": "Stop using range(len())",
+    "lang": "python",
+    "code": "fruits = [\"apple\", \"mango\"]\nfor i, f in enumerate(fruits):\n    print(i, f)",
+    "caption": "enumerate() gives you the index and the value together. Cleaner and more Pythonic than range(len()).",
+    "hashtags": "#python #pythontips #cleancode #coding #programming"
+  },
+  {
+    "title": "List comprehension in one line",
+    "lang": "python",
+    "code": "nums = [1, 2, 3, 4, 5]\nsquares = [n * n for n in nums if n % 2]\nprint(squares)  # [1, 9, 25]",
+    "caption": "Build a new list from an old one in a single readable line, with a filter included.",
+    "hashtags": "#python #pythontips #coding #programming #developer"
+  },
+  {
+    "title": "Always close your files",
+    "lang": "python",
+    "code": "with open(\"notes.txt\") as f:\n    data = f.read()\n# file closes automatically",
+    "caption": "The with statement closes the file for you, even if an error happens. Use it every time.",
+    "hashtags": "#python #cleancode #pythontips #coding #programming"
+  },
+  {
+    "title": "Optional chaining in JavaScript",
+    "lang": "javascript",
+    "code": "const city = user?.address?.city ?? \"N/A\";\nconsole.log(city);",
+    "caption": "?. stops at null/undefined instead of throwing an error. ?? gives a default only for null/undefined, not for 0 or empty string.",
+    "hashtags": "#javascript #js #webdev #coding #programming"
+  },
+  {
+    "title": "Run async tasks in parallel",
+    "lang": "javascript",
+    "code": "const [a, b] = await Promise.all([\n  fetch(\"/api/user\"),\n  fetch(\"/api/posts\"),\n]);",
+    "caption": "Two awaits one after another run in sequence. Promise.all runs them at the same time and saves you real waiting time.",
+    "hashtags": "#javascript #async #webdev #coding #programming"
+  },
+  {
+    "title": "Copy an object and change one field",
+    "lang": "javascript",
+    "code": "const user = { name: \"A\", age: 20 };\nconst next = { ...user, age: 21 };\nconsole.log(next);",
+    "caption": "The spread operator makes a shallow copy. Put the changed field after it and it overrides the old value.",
+    "hashtags": "#javascript #es6 #webdev #coding #programming"
+  },
+  {
+    "title": "Undo last commit, keep your code",
+    "lang": "bash",
+    "code": "git reset --soft HEAD~1\ngit status",
+    "caption": "Committed too early? --soft removes the commit but keeps all your changes staged. Fix it and commit again.",
+    "hashtags": "#git #github #devtips #coding #programming"
+  },
+  {
+    "title": "Find duplicate rows in SQL",
+    "lang": "sql",
+    "code": "SELECT email, COUNT(*)\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;",
+    "caption": "GROUP BY with HAVING shows you exactly which values appear more than once.",
+    "hashtags": "#sql #database #backend #coding #programming"
+  },
+  {
+    "title": "Center a div in 2 lines of CSS",
+    "lang": "css",
+    "code": ".box {\n  display: grid;\n  place-items: center;\n}",
+    "caption": "CSS Grid with place-items: center centers content horizontally and vertically. No more hacks.",
+    "hashtags": "#css #webdev #frontend #coding #programming"
+  },
+  {
+    "title": "Count items with Counter",
+    "lang": "python",
+    "code": "from collections import Counter\nwords = [\"a\", \"b\", \"a\"]\nprint(Counter(words))",
+    "caption": "Counter builds a frequency table from any list in one line. Also has most_common() for top results.",
+    "hashtags": "#python #pythontips #datastructures #coding #programming"
+  }
+]

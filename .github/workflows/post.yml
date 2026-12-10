@@ -1,0 +1,48 @@
+name: Instagram daily posts
+on:
+  schedule:
+    # IST 09:00, 13:00, 19:00  (= UTC 03:30, 07:30, 13:30)
+    - cron: "30 3,7,13 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-post
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y fonts-dejavu-core
+      - run: pip install -r requirements.txt
+
+      - name: Generate image
+        run: python main.py generate
+
+      - name: Commit image (so it gets a public URL)
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add images
+          git commit -m "new image" || true
+          git pull --rebase
+          git push
+
+      - name: Publish to Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python main.py publish
+
+      - name: Save progress
+        run: |
+          git add state.json
+          git commit -m "advance state" || true
+          git pull --rebase
+          git push
