@@ -1,86 +1,72 @@
 [
   {
-    "title": "Swap two variables without a temp",
+    "title": "Python: Get dictionary values safely",
     "lang": "python",
-    "code": "a, b = 1, 2\na, b = b, a\nprint(a, b)  # 2 1",
-    "caption": "Python lets you swap values in one line using tuple unpacking. No temp variable needed.",
-    "hashtags": "#python #pythontips #coding #programming #developer"
+    "code": "user = {\"name\": \"Datta\"}\n\nage = user.get(\"age\", 25)\nprint(age)  # 25",
+    "caption": "Use dict.get() to access dictionary values safely. If the key doesn't exist, Python returns your default value instead of raising a KeyError.",
+    "hashtags": "#python #pythontips #dictionary #coding #programming"
   },
   {
-    "title": "Debug faster with f-string =",
+    "title": "Python: Combine lists with zip()",
     "lang": "python",
-    "code": "x = 42\nname = \"Datta\"\nprint(f\"{x=}\")\nprint(f\"{name=}\")",
-    "caption": "Add = after a variable inside an f-string and Python prints both the name and the value. Great for quick debugging.",
-    "hashtags": "#python #debugging #pythontips #coding #programming"
+    "code": "names = [\"Datta\", \"John\"]\nscores = [90, 85]\n\nfor name, score in zip(names, scores):\n    print(name, score)",
+    "caption": "zip() combines multiple iterables element by element. Perfect when you need to loop through related lists without managing indexes manually.",
+    "hashtags": "#python #pythontips #cleancode #coding #developer"
   },
   {
-    "title": "Stop using range(len())",
+    "title": "Python: Check conditions with any()",
     "lang": "python",
-    "code": "fruits = [\"apple\", \"mango\"]\nfor i, f in enumerate(fruits):\n    print(i, f)",
-    "caption": "enumerate() gives you the index and the value together. Cleaner and more Pythonic than range(len()).",
-    "hashtags": "#python #pythontips #cleancode #coding #programming"
+    "code": "scores = [35, 42, 80, 25]\n\nhas_passed = any(\n    score >= 40 for score in scores\n)\n\nprint(has_passed)  # True",
+    "caption": "Use any() to check whether at least one item satisfies a condition. It makes your code cleaner than writing manual loops.",
+    "hashtags": "#python #pythontips #codingtips #programming #developer"
   },
   {
-    "title": "List comprehension in one line",
-    "lang": "python",
-    "code": "nums = [1, 2, 3, 4, 5]\nsquares = [n * n for n in nums if n % 2]\nprint(squares)  # [1, 9, 25]",
-    "caption": "Build a new list from an old one in a single readable line, with a filter included.",
-    "hashtags": "#python #pythontips #coding #programming #developer"
-  },
-  {
-    "title": "Always close your files",
-    "lang": "python",
-    "code": "with open(\"notes.txt\") as f:\n    data = f.read()\n# file closes automatically",
-    "caption": "The with statement closes the file for you, even if an error happens. Use it every time.",
-    "hashtags": "#python #cleancode #pythontips #coding #programming"
-  },
-  {
-    "title": "Optional chaining in JavaScript",
+    "title": "JavaScript: Remove duplicates easily",
     "lang": "javascript",
-    "code": "const city = user?.address?.city ?? \"N/A\";\nconsole.log(city);",
-    "caption": "?. stops at null/undefined instead of throwing an error. ?? gives a default only for null/undefined, not for 0 or empty string.",
-    "hashtags": "#javascript #js #webdev #coding #programming"
-  },
-  {
-    "title": "Run async tasks in parallel",
-    "lang": "javascript",
-    "code": "const [a, b] = await Promise.all([\n  fetch(\"/api/user\"),\n  fetch(\"/api/posts\"),\n]);",
-    "caption": "Two awaits one after another run in sequence. Promise.all runs them at the same time and saves you real waiting time.",
-    "hashtags": "#javascript #async #webdev #coding #programming"
-  },
-  {
-    "title": "Copy an object and change one field",
-    "lang": "javascript",
-    "code": "const user = { name: \"A\", age: 20 };\nconst next = { ...user, age: 21 };\nconsole.log(next);",
-    "caption": "The spread operator makes a shallow copy. Put the changed field after it and it overrides the old value.",
+    "code": "const nums = [1, 2, 2, 3, 3, 4];\n\nconst unique = [...new Set(nums)];\n\nconsole.log(unique);\n// [1, 2, 3, 4]",
+    "caption": "JavaScript Set stores unique values. Combine it with the spread operator to remove duplicate items from an array in one line.",
     "hashtags": "#javascript #es6 #webdev #coding #programming"
   },
   {
-    "title": "Undo last commit, keep your code",
-    "lang": "bash",
-    "code": "git reset --soft HEAD~1\ngit status",
-    "caption": "Committed too early? --soft removes the commit but keeps all your changes staged. Fix it and commit again.",
-    "hashtags": "#git #github #devtips #coding #programming"
+    "title": "JavaScript: Filter data in seconds",
+    "lang": "javascript",
+    "code": "const users = [\n  { name: \"A\", active: true },\n  { name: \"B\", active: false },\n  { name: \"C\", active: true }\n];\n\nconst active = users.filter(u => u.active);\nconsole.log(active);",
+    "caption": "Use filter() to create a new array containing only matching elements. Extremely useful for search, dashboards, and API data processing.",
+    "hashtags": "#javascript #arraymethods #reactjs #webdev #coding"
   },
   {
-    "title": "Find duplicate rows in SQL",
+    "title": "JavaScript: Use ?? for default values",
+    "lang": "javascript",
+    "code": "const username = null;\nconst count = 0;\n\nconsole.log(username ?? \"Guest\");\n// Guest\n\nconsole.log(count ?? 10);\n// 0",
+    "caption": "The nullish coalescing operator ?? provides a fallback only when a value is null or undefined. Unlike ||, it preserves valid values like 0 and empty strings.",
+    "hashtags": "#javascript #jstips #es6 #webdevelopment #coding"
+  },
+  {
+    "title": "JavaScript: Transform arrays with map()",
+    "lang": "javascript",
+    "code": "const prices = [100, 200, 300];\n\nconst discounted = prices.map(\n  price => price * 0.9\n);\n\nconsole.log(discounted);\n// [90, 180, 270]",
+    "caption": "map() transforms every element and returns a new array. Use it for formatting API responses, updating React state, and calculating values.",
+    "hashtags": "#javascript #reactjs #arraymethods #frontend #coding"
+  },
+  {
+    "title": "SQL: Find the second highest salary",
     "lang": "sql",
-    "code": "SELECT email, COUNT(*)\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;",
-    "caption": "GROUP BY with HAVING shows you exactly which values appear more than once.",
-    "hashtags": "#sql #database #backend #coding #programming"
+    "code": "SELECT MAX(salary) AS second_highest\nFROM employees\nWHERE salary < (\n    SELECT MAX(salary)\n    FROM employees\n);",
+    "caption": "A classic SQL interview question! Find the maximum salary that is less than the highest salary. This also handles duplicate top salaries correctly.",
+    "hashtags": "#sql #sqlqueries #interviewquestions #database #backend"
   },
   {
-    "title": "Center a div in 2 lines of CSS",
+    "title": "CSS: Create responsive text easily",
     "lang": "css",
-    "code": ".box {\n  display: grid;\n  place-items: center;\n}",
-    "caption": "CSS Grid with place-items: center centers content horizontally and vertically. No more hacks.",
-    "hashtags": "#css #webdev #frontend #coding #programming"
+    "code": ".heading {\n  font-size: clamp(\n    1.5rem,\n    4vw,\n    3rem\n  );\n}",
+    "caption": "CSS clamp() creates fluid typography without multiple media queries. It sets a minimum, preferred, and maximum font size.",
+    "hashtags": "#css #frontend #webdesign #responsivewebdesign #coding"
   },
   {
-    "title": "Count items with Counter",
-    "lang": "python",
-    "code": "from collections import Counter\nwords = [\"a\", \"b\", \"a\"]\nprint(Counter(words))",
-    "caption": "Counter builds a frequency table from any list in one line. Also has most_common() for top results.",
-    "hashtags": "#python #pythontips #datastructures #coding #programming"
+    "title": "Git: Temporarily save your changes",
+    "lang": "bash",
+    "code": "# Save tracked and untracked changes\ngit stash push -u -m \"work in progress\"\n\n# View saved stashes\ngit stash list\n\n# Restore latest stash\ngit stash pop",
+    "caption": "Need to switch branches without committing unfinished work? Git stash temporarily saves your tracked and untracked changes so you can restore them later.",
+    "hashtags": "#git #github #gitcommands #developer #programming"
   }
 ]
