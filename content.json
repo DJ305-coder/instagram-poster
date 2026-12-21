@@ -1,72 +1,702 @@
 [
   {
-    "title": "Python: Get dictionary values safely",
+    "title": "Python: Format strings with f-strings",
     "lang": "python",
-    "code": "user = {\"name\": \"Datta\"}\n\nage = user.get(\"age\", 25)\nprint(age)  # 25",
-    "caption": "Use dict.get() to access dictionary values safely. If the key doesn't exist, Python returns your default value instead of raising a KeyError.",
-    "hashtags": "#python #pythontips #dictionary #coding #programming"
+    "code": "name = 'Datta'\nage = 28\n\nprint(f'{name} is {age} years old')\n# Datta is 28 years old",
+    "caption": "f-strings are the cleanest way to build strings in Python. They are faster and more readable than % formatting or format().",
+    "hashtags": "#python #pythontips #fstrings #coding #programming"
   },
   {
-    "title": "Python: Combine lists with zip()",
+    "title": "Python: Loop with index using enumerate()",
     "lang": "python",
-    "code": "names = [\"Datta\", \"John\"]\nscores = [90, 85]\n\nfor name, score in zip(names, scores):\n    print(name, score)",
-    "caption": "zip() combines multiple iterables element by element. Perfect when you need to loop through related lists without managing indexes manually.",
+    "code": "fruits = ['apple', 'mango', 'banana']\n\nfor i, fruit in enumerate(fruits, start=1):\n    print(i, fruit)",
+    "caption": "enumerate() gives you both index and value in a loop. No need for range(len(...)) anymore.",
+    "hashtags": "#python #pythontips #enumerate #cleancode #developer"
+  },
+  {
+    "title": "Python: List comprehension",
+    "lang": "python",
+    "code": "nums = [1, 2, 3, 4, 5]\n\nsquares = [n * n for n in nums]\nprint(squares)\n# [1, 4, 9, 16, 25]",
+    "caption": "List comprehensions create new lists in one readable line. They replace many simple for loops.",
+    "hashtags": "#python #listcomprehension #pythontips #coding #programming"
+  },
+  {
+    "title": "Python: Dictionary comprehension",
+    "lang": "python",
+    "code": "words = ['hi', 'python', 'code']\n\nlengths = {w: len(w) for w in words}\nprint(lengths)\n# {'hi': 2, 'python': 6, 'code': 4}",
+    "caption": "Build dictionaries in a single line with dict comprehension. Great for transforming data quickly.",
+    "hashtags": "#python #dictionary #pythontips #coding #developer"
+  },
+  {
+    "title": "Python: Check all conditions with all()",
+    "lang": "python",
+    "code": "marks = [45, 60, 72, 88]\n\nprint(all(m >= 40 for m in marks))\n# True",
+    "caption": "all() returns True only if every item satisfies the condition. Perfect for validations.",
+    "hashtags": "#python #pythontips #all #codingtips #programming"
+  },
+  {
+    "title": "Python: Sort with a custom key",
+    "lang": "python",
+    "code": "users = [('A', 30), ('B', 22), ('C', 27)]\n\nusers.sort(key=lambda u: u[1])\nprint(users)\n# [('B', 22), ('C', 27), ('A', 30)]",
+    "caption": "The key parameter lets you sort by any rule you want, like age, length or date.",
+    "hashtags": "#python #sorting #pythontips #coding #developer"
+  },
+  {
+    "title": "Python: Set operations",
+    "lang": "python",
+    "code": "a = {1, 2, 3}\nb = {3, 4, 5}\n\nprint(a & b)  # {3}\nprint(a | b)  # {1, 2, 3, 4, 5}\nprint(a - b)  # {1, 2}",
+    "caption": "Sets make intersection, union and difference super easy. Use them to compare collections fast.",
+    "hashtags": "#python #sets #pythontips #datastructures #coding"
+  },
+  {
+    "title": "Python: Count items with Counter",
+    "lang": "python",
+    "code": "from collections import Counter\n\nvotes = ['a', 'b', 'a', 'c', 'a', 'b']\nprint(Counter(votes))\n# Counter({'a': 3, 'b': 2, 'c': 1})",
+    "caption": "Counter counts how many times each item appears. No manual loops or dictionaries needed.",
+    "hashtags": "#python #counter #collections #pythontips #coding"
+  },
+  {
+    "title": "Python: defaultdict avoids KeyError",
+    "lang": "python",
+    "code": "from collections import defaultdict\n\ngroups = defaultdict(list)\ngroups['dev'].append('Datta')\nprint(groups)",
+    "caption": "defaultdict creates a default value automatically when a key is missing. Ideal for grouping data.",
+    "hashtags": "#python #defaultdict #collections #pythontips #developer"
+  },
+  {
+    "title": "Python: Read a file safely",
+    "lang": "python",
+    "code": "with open('data.txt', 'r') as f:\n    content = f.read()\n\nprint(content)",
+    "caption": "The with statement closes your file automatically, even if an error happens. Always use it for file handling.",
+    "hashtags": "#python #filehandling #pythontips #coding #programming"
+  },
+  {
+    "title": "Python: Lambda functions",
+    "lang": "python",
+    "code": "add = lambda a, b: a + b\n\nprint(add(5, 3))\n# 8",
+    "caption": "Lambda creates small anonymous functions in one line. Best for short operations like sorting and mapping.",
+    "hashtags": "#python #lambda #pythontips #coding #developer"
+  },
+  {
+    "title": "Python: Use *args and **kwargs",
+    "lang": "python",
+    "code": "def show(*args, **kwargs):\n    print(args)\n    print(kwargs)\n\nshow(1, 2, name='Datta')",
+    "caption": "*args collects extra positional arguments and **kwargs collects keyword arguments. Perfect for flexible functions.",
+    "hashtags": "#python #args #kwargs #pythontips #coding"
+  },
+  {
+    "title": "Python: Reverse a list or string",
+    "lang": "python",
+    "code": "text = 'python'\n\nprint(text[::-1])\n# nohtyp",
+    "caption": "Slicing with [::-1] reverses any sequence in a single step. Works on strings, lists and tuples.",
+    "hashtags": "#python #slicing #pythontips #coding #programming"
+  },
+  {
+    "title": "Python: Swap variables without temp",
+    "lang": "python",
+    "code": "a, b = 10, 20\n\na, b = b, a\nprint(a, b)\n# 20 10",
+    "caption": "Python lets you swap two variables in one line using tuple unpacking. No temporary variable needed.",
     "hashtags": "#python #pythontips #cleancode #coding #developer"
   },
   {
-    "title": "Python: Check conditions with any()",
+    "title": "Python: Walrus operator :=",
     "lang": "python",
-    "code": "scores = [35, 42, 80, 25]\n\nhas_passed = any(\n    score >= 40 for score in scores\n)\n\nprint(has_passed)  # True",
-    "caption": "Use any() to check whether at least one item satisfies a condition. It makes your code cleaner than writing manual loops.",
-    "hashtags": "#python #pythontips #codingtips #programming #developer"
+    "code": "data = [1, 2, 3, 4]\n\nif (n := len(data)) > 3:\n    print(f'List has {n} items')",
+    "caption": "The walrus operator assigns a value and uses it in the same expression. It keeps your code shorter.",
+    "hashtags": "#python #python38 #pythontips #coding #programming"
   },
   {
-    "title": "JavaScript: Remove duplicates easily",
+    "title": "Python: try, except, else, finally",
+    "lang": "python",
+    "code": "try:\n    num = int('42')\nexcept ValueError:\n    print('Invalid number')\nelse:\n    print('Success', num)\nfinally:\n    print('Done')",
+    "caption": "else runs when no error happens and finally always runs. Use both for clean error handling.",
+    "hashtags": "#python #errorhandling #pythontips #coding #developer"
+  },
+  {
+    "title": "Python: Dataclasses save boilerplate",
+    "lang": "python",
+    "code": "from dataclasses import dataclass\n\n@dataclass\nclass User:\n    name: str\n    age: int\n\nprint(User('Datta', 28))",
+    "caption": "@dataclass auto-generates __init__, __repr__ and more. Perfect for simple data models.",
+    "hashtags": "#python #dataclass #pythontips #cleancode #coding"
+  },
+  {
+    "title": "Python: Write a simple decorator",
+    "lang": "python",
+    "code": "def log(func):\n    def wrapper(*a, **k):\n        print('Calling', func.__name__)\n        return func(*a, **k)\n    return wrapper\n\n@log\ndef hello():\n    print('Hi')\n\nhello()",
+    "caption": "Decorators add behavior to a function without changing its code. Used heavily in Flask, FastAPI and Django.",
+    "hashtags": "#python #decorators #pythontips #coding #developer"
+  },
+  {
+    "title": "Python: Generators save memory",
+    "lang": "python",
+    "code": "def count_up(n):\n    for i in range(n):\n        yield i\n\nfor x in count_up(3):\n    print(x)",
+    "caption": "Generators produce values one at a time using yield. Great for large data because they do not store everything in memory.",
+    "hashtags": "#python #generators #yield #pythontips #coding"
+  },
+  {
+    "title": "Python: Join a list into a string",
+    "lang": "python",
+    "code": "words = ['Learn', 'Python', 'Daily']\n\nprint(' '.join(words))\n# Learn Python Daily",
+    "caption": "join() is the fastest and cleanest way to combine strings from a list.",
+    "hashtags": "#python #strings #pythontips #coding #programming"
+  },
+  {
+    "title": "Python: Transform data with map()",
+    "lang": "python",
+    "code": "nums = ['1', '2', '3']\n\nints = list(map(int, nums))\nprint(ints)\n# [1, 2, 3]",
+    "caption": "map() applies a function to every item in an iterable. Handy for quick type conversions.",
+    "hashtags": "#python #map #pythontips #coding #developer"
+  },
+  {
+    "title": "Python: Filter data with filter()",
+    "lang": "python",
+    "code": "nums = [1, 2, 3, 4, 5, 6]\n\neven = list(filter(lambda n: n % 2 == 0, nums))\nprint(even)\n# [2, 4, 6]",
+    "caption": "filter() keeps only the items that pass your condition. A clean alternative to manual loops.",
+    "hashtags": "#python #filter #pythontips #coding #programming"
+  },
+  {
+    "title": "Python: Find max by a rule",
+    "lang": "python",
+    "code": "products = [\n    {'name': 'A', 'price': 50},\n    {'name': 'B', 'price': 90},\n]\n\nprint(max(products, key=lambda p: p['price']))",
+    "caption": "max() and min() accept a key function. Find the most expensive, oldest or longest item easily.",
+    "hashtags": "#python #pythontips #max #coding #developer"
+  },
+  {
+    "title": "Python: Create a dict from two lists",
+    "lang": "python",
+    "code": "keys = ['name', 'role']\nvalues = ['Datta', 'Developer']\n\nprint(dict(zip(keys, values)))\n# {'name': 'Datta', 'role': 'Developer'}",
+    "caption": "Combine zip() with dict() to build a dictionary from two lists in one line.",
+    "hashtags": "#python #zip #dictionary #pythontips #coding"
+  },
+  {
+    "title": "Python: Work with paths using pathlib",
+    "lang": "python",
+    "code": "from pathlib import Path\n\nfile = Path('docs') / 'notes.txt'\nprint(file.exists())",
+    "caption": "pathlib makes file paths clean and cross-platform. Forget messy string concatenation.",
+    "hashtags": "#python #pathlib #pythontips #coding #programming"
+  },
+  {
+    "title": "Python: Flatten lists with chain()",
+    "lang": "python",
+    "code": "from itertools import chain\n\nnested = [[1, 2], [3, 4], [5]]\nprint(list(chain.from_iterable(nested)))\n# [1, 2, 3, 4, 5]",
+    "caption": "itertools.chain flattens one level of nested lists quickly and memory-efficiently.",
+    "hashtags": "#python #itertools #pythontips #coding #developer"
+  },
+  {
+    "title": "Python: Debug with f-string =",
+    "lang": "python",
+    "code": "price = 250\nqty = 3\n\nprint(f'{price=}, {qty=}')\n# price=250, qty=3",
+    "caption": "Add = inside an f-string to print the variable name and its value together. A super quick debugging trick.",
+    "hashtags": "#python #debugging #fstrings #pythontips #coding"
+  },
+  {
+    "title": "Python: Check types with isinstance()",
+    "lang": "python",
+    "code": "value = 42\n\nprint(isinstance(value, int))\n# True",
+    "caption": "Use isinstance() instead of type() == when checking types. It also supports inheritance.",
+    "hashtags": "#python #pythontips #types #coding #programming"
+  },
+  {
+    "title": "Python: Get current date and time",
+    "lang": "python",
+    "code": "from datetime import datetime\n\nnow = datetime.now()\nprint(now.strftime('%d-%m-%Y %H:%M'))",
+    "caption": "strftime() formats dates exactly the way you need. Use it for logs, reports and UI.",
+    "hashtags": "#python #datetime #pythontips #coding #developer"
+  },
+  {
+    "title": "Python: Remove duplicates from a list",
+    "lang": "python",
+    "code": "items = [1, 2, 2, 3, 3, 3]\n\nunique = list(set(items))\nprint(unique)",
+    "caption": "Convert a list to a set to drop duplicates instantly. Use dict.fromkeys() if you need to keep the order.",
+    "hashtags": "#python #pythontips #sets #coding #programming"
+  },
+  {
+    "title": "JavaScript: Sum an array with reduce()",
     "lang": "javascript",
-    "code": "const nums = [1, 2, 2, 3, 3, 4];\n\nconst unique = [...new Set(nums)];\n\nconsole.log(unique);\n// [1, 2, 3, 4]",
-    "caption": "JavaScript Set stores unique values. Combine it with the spread operator to remove duplicate items from an array in one line.",
-    "hashtags": "#javascript #es6 #webdev #coding #programming"
+    "code": "const nums = [10, 20, 30];\n\nconst total = nums.reduce((sum, n) => sum + n, 0);\nconsole.log(total);\n// 60",
+    "caption": "reduce() turns an array into a single value. Use it for totals, counts and grouping.",
+    "hashtags": "#javascript #reduce #arraymethods #webdev #coding"
   },
   {
-    "title": "JavaScript: Filter data in seconds",
+    "title": "JavaScript: Find one item with find()",
     "lang": "javascript",
-    "code": "const users = [\n  { name: \"A\", active: true },\n  { name: \"B\", active: false },\n  { name: \"C\", active: true }\n];\n\nconst active = users.filter(u => u.active);\nconsole.log(active);",
-    "caption": "Use filter() to create a new array containing only matching elements. Extremely useful for search, dashboards, and API data processing.",
-    "hashtags": "#javascript #arraymethods #reactjs #webdev #coding"
+    "code": "const users = [\n  { id: 1, name: 'A' },\n  { id: 2, name: 'B' }\n];\n\nconsole.log(users.find(u => u.id === 2));",
+    "caption": "find() returns the first element that matches your condition, or undefined if none does.",
+    "hashtags": "#javascript #arraymethods #find #webdev #coding"
   },
   {
-    "title": "JavaScript: Use ?? for default values",
+    "title": "JavaScript: some() and every()",
     "lang": "javascript",
-    "code": "const username = null;\nconst count = 0;\n\nconsole.log(username ?? \"Guest\");\n// Guest\n\nconsole.log(count ?? 10);\n// 0",
-    "caption": "The nullish coalescing operator ?? provides a fallback only when a value is null or undefined. Unlike ||, it preserves valid values like 0 and empty strings.",
-    "hashtags": "#javascript #jstips #es6 #webdevelopment #coding"
+    "code": "const ages = [18, 22, 30];\n\nconsole.log(ages.some(a => a < 20));  // true\nconsole.log(ages.every(a => a >= 18)); // true",
+    "caption": "some() checks if at least one item matches, every() checks if all items match. Great for validations.",
+    "hashtags": "#javascript #arraymethods #jstips #webdev #coding"
   },
   {
-    "title": "JavaScript: Transform arrays with map()",
+    "title": "JavaScript: Object destructuring",
     "lang": "javascript",
-    "code": "const prices = [100, 200, 300];\n\nconst discounted = prices.map(\n  price => price * 0.9\n);\n\nconsole.log(discounted);\n// [90, 180, 270]",
-    "caption": "map() transforms every element and returns a new array. Use it for formatting API responses, updating React state, and calculating values.",
-    "hashtags": "#javascript #reactjs #arraymethods #frontend #coding"
+    "code": "const user = { name: 'Datta', city: 'Pune' };\n\nconst { name, city } = user;\nconsole.log(name, city);",
+    "caption": "Destructuring pulls values out of objects into variables in one line. Cleaner than repeating user.name everywhere.",
+    "hashtags": "#javascript #destructuring #es6 #webdev #coding"
   },
   {
-    "title": "SQL: Find the second highest salary",
+    "title": "JavaScript: Merge objects with spread",
+    "lang": "javascript",
+    "code": "const a = { x: 1 };\nconst b = { y: 2 };\n\nconst merged = { ...a, ...b };\nconsole.log(merged);\n// { x: 1, y: 2 }",
+    "caption": "The spread operator copies and merges objects without changing the originals. Used everywhere in React.",
+    "hashtags": "#javascript #spreadoperator #es6 #reactjs #coding"
+  },
+  {
+    "title": "JavaScript: Optional chaining ?.",
+    "lang": "javascript",
+    "code": "const user = {};\n\nconsole.log(user.address?.city);\n// undefined",
+    "caption": "?. safely accesses nested properties. If something is missing, you get undefined instead of an error.",
+    "hashtags": "#javascript #optionalchaining #es6 #jstips #webdev"
+  },
+  {
+    "title": "JavaScript: Template literals",
+    "lang": "javascript",
+    "code": "const name = 'Datta';\nconst role = 'Developer';\n\nconsole.log(`${name} is a ${role}`);",
+    "caption": "Backticks let you embed variables and expressions in strings. They also support multi-line text.",
+    "hashtags": "#javascript #es6 #templateliterals #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Async/await basics",
+    "lang": "javascript",
+    "code": "async function getData() {\n  const res = await fetch('https://api.example.com/users');\n  const data = await res.json();\n  console.log(data);\n}\n\ngetData();",
+    "caption": "async/await makes asynchronous code read like normal code. Much cleaner than chained .then() calls.",
+    "hashtags": "#javascript #asyncawait #api #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Run requests together with Promise.all",
+    "lang": "javascript",
+    "code": "const [users, posts] = await Promise.all([\n  fetch('/api/users').then(r => r.json()),\n  fetch('/api/posts').then(r => r.json())\n]);",
+    "caption": "Promise.all runs multiple async tasks in parallel and waits for all of them. Faster than awaiting one by one.",
+    "hashtags": "#javascript #promise #asyncawait #webdev #coding"
+  },
+  {
+    "title": "JavaScript: includes() for quick checks",
+    "lang": "javascript",
+    "code": "const roles = ['admin', 'editor'];\n\nconsole.log(roles.includes('admin'));\n// true",
+    "caption": "includes() checks if a value exists in an array or string. Simple and readable.",
+    "hashtags": "#javascript #includes #jstips #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Flatten arrays with flat()",
+    "lang": "javascript",
+    "code": "const nested = [1, [2, [3, 4]]];\n\nconsole.log(nested.flat(Infinity));\n// [1, 2, 3, 4]",
+    "caption": "flat() removes nesting from arrays. Pass Infinity to flatten every level.",
+    "hashtags": "#javascript #arraymethods #es2019 #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Loop objects with Object.entries()",
+    "lang": "javascript",
+    "code": "const user = { name: 'Datta', age: 28 };\n\nfor (const [key, value] of Object.entries(user)) {\n  console.log(key, value);\n}",
+    "caption": "Object.entries() converts an object into key-value pairs that are easy to loop through.",
+    "hashtags": "#javascript #objects #es6 #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Default function parameters",
+    "lang": "javascript",
+    "code": "function greet(name = 'Guest') {\n  return `Hello ${name}`;\n}\n\nconsole.log(greet());\n// Hello Guest",
+    "caption": "Default parameters give arguments a fallback value. No more manual checks inside the function.",
+    "hashtags": "#javascript #es6 #functions #jstips #coding"
+  },
+  {
+    "title": "JavaScript: Rest parameters",
+    "lang": "javascript",
+    "code": "const sum = (...nums) =>\n  nums.reduce((a, b) => a + b, 0);\n\nconsole.log(sum(1, 2, 3, 4));\n// 10",
+    "caption": "Rest parameters collect any number of arguments into an array. Perfect for flexible utility functions.",
+    "hashtags": "#javascript #restparameters #es6 #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Debounce a function",
+    "lang": "javascript",
+    "code": "function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}",
+    "caption": "Debounce delays a function until the user stops triggering it. Essential for search boxes and resize events.",
+    "hashtags": "#javascript #debounce #performance #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Use localStorage",
+    "lang": "javascript",
+    "code": "localStorage.setItem('theme', 'dark');\n\nconsole.log(localStorage.getItem('theme'));\n// dark",
+    "caption": "localStorage saves small data in the browser even after refresh. Great for themes and user settings.",
+    "hashtags": "#javascript #localstorage #frontend #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Sort numbers correctly",
+    "lang": "javascript",
+    "code": "const nums = [10, 5, 100, 1];\n\nnums.sort((a, b) => a - b);\nconsole.log(nums);\n// [1, 5, 10, 100]",
+    "caption": "Default sort() compares values as strings. Always pass a compare function when sorting numbers.",
+    "hashtags": "#javascript #sorting #jstips #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Create arrays with Array.from()",
+    "lang": "javascript",
+    "code": "const arr = Array.from({ length: 5 }, (_, i) => i + 1);\n\nconsole.log(arr);\n// [1, 2, 3, 4, 5]",
+    "caption": "Array.from() can generate arrays of any length with a mapping function. Handy for test data and loops.",
+    "hashtags": "#javascript #arrays #es6 #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Deep copy with structuredClone()",
+    "lang": "javascript",
+    "code": "const original = { user: { name: 'Datta' } };\n\nconst copy = structuredClone(original);\ncopy.user.name = 'John';\n\nconsole.log(original.user.name);\n// Datta",
+    "caption": "structuredClone() makes a true deep copy of objects. Spread only copies one level.",
+    "hashtags": "#javascript #structuredclone #jstips #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Pad strings with padStart()",
+    "lang": "javascript",
+    "code": "const id = '7';\n\nconsole.log(id.padStart(3, '0'));\n// 007",
+    "caption": "padStart() adds characters to the start of a string. Useful for IDs, dates and time formatting.",
+    "hashtags": "#javascript #strings #jstips #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Get the last item with at()",
+    "lang": "javascript",
+    "code": "const items = ['a', 'b', 'c'];\n\nconsole.log(items.at(-1));\n// c",
+    "caption": "at() accepts negative indexes, so getting the last item is easy. No more arr[arr.length - 1].",
+    "hashtags": "#javascript #es2022 #arraymethods #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Build objects with Object.fromEntries()",
+    "lang": "javascript",
+    "code": "const pairs = [['name', 'Datta'], ['city', 'Pune']];\n\nconsole.log(Object.fromEntries(pairs));\n// { name: 'Datta', city: 'Pune' }",
+    "caption": "Object.fromEntries() converts key-value pairs back into an object. The reverse of Object.entries().",
+    "hashtags": "#javascript #objects #es2019 #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Read URL query params",
+    "lang": "javascript",
+    "code": "const params = new URLSearchParams('?page=2&sort=asc');\n\nconsole.log(params.get('page'));\n// 2",
+    "caption": "URLSearchParams parses query strings without regex or manual splitting.",
+    "hashtags": "#javascript #url #webdev #frontend #coding"
+  },
+  {
+    "title": "JavaScript: Group data with reduce()",
+    "lang": "javascript",
+    "code": "const items = ['a', 'b', 'a', 'c', 'a'];\n\nconst count = items.reduce((acc, i) => {\n  acc[i] = (acc[i] || 0) + 1;\n  return acc;\n}, {});\n\nconsole.log(count);",
+    "caption": "reduce() can build objects too. This pattern counts how many times each item appears.",
+    "hashtags": "#javascript #reduce #arraymethods #webdev #coding"
+  },
+  {
+    "title": "JavaScript: Short-circuit with &&",
+    "lang": "javascript",
+    "code": "const isLoggedIn = true;\n\nisLoggedIn && console.log('Welcome back!');",
+    "caption": "&& runs the right side only when the left side is truthy. Often used for conditional rendering in React.",
+    "hashtags": "#javascript #jstips #reactjs #webdev #coding"
+  },
+  {
+    "title": "SQL: Get the top 5 records",
     "lang": "sql",
-    "code": "SELECT MAX(salary) AS second_highest\nFROM employees\nWHERE salary < (\n    SELECT MAX(salary)\n    FROM employees\n);",
-    "caption": "A classic SQL interview question! Find the maximum salary that is less than the highest salary. This also handles duplicate top salaries correctly.",
-    "hashtags": "#sql #sqlqueries #interviewquestions #database #backend"
+    "code": "SELECT name, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 5;",
+    "caption": "Combine ORDER BY with LIMIT to get the top N rows. Use ASC for the lowest values.",
+    "hashtags": "#sql #sqlqueries #database #backend #programming"
   },
   {
-    "title": "CSS: Create responsive text easily",
+    "title": "SQL: Filter groups with HAVING",
+    "lang": "sql",
+    "code": "SELECT department, COUNT(*) AS total\nFROM employees\nGROUP BY department\nHAVING COUNT(*) > 5;",
+    "caption": "WHERE filters rows before grouping and HAVING filters groups after aggregation.",
+    "hashtags": "#sql #groupby #having #database #backend"
+  },
+  {
+    "title": "SQL: Join two tables",
+    "lang": "sql",
+    "code": "SELECT o.id, c.name\nFROM orders o\nJOIN customers c\n  ON o.customer_id = c.id;",
+    "caption": "JOIN combines rows from two tables using a related column. It is the heart of relational databases.",
+    "hashtags": "#sql #sqljoin #database #backend #interviewquestions"
+  },
+  {
+    "title": "SQL: Find duplicate records",
+    "lang": "sql",
+    "code": "SELECT email, COUNT(*)\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;",
+    "caption": "Group by the column and check which values appear more than once. A common interview and real-world task.",
+    "hashtags": "#sql #sqlqueries #duplicates #database #interviewquestions"
+  },
+  {
+    "title": "SQL: Use CASE for conditional logic",
+    "lang": "sql",
+    "code": "SELECT name,\n  CASE\n    WHEN marks >= 40 THEN 'Pass'\n    ELSE 'Fail'\n  END AS result\nFROM students;",
+    "caption": "CASE WHEN works like if-else inside SQL queries. Use it to label or categorize data.",
+    "hashtags": "#sql #sqlcase #database #backend #coding"
+  },
+  {
+    "title": "SQL: Replace NULL with COALESCE",
+    "lang": "sql",
+    "code": "SELECT name,\n  COALESCE(phone, 'Not provided') AS phone\nFROM users;",
+    "caption": "COALESCE returns the first non-null value. Perfect for default values in reports.",
+    "hashtags": "#sql #coalesce #null #database #backend"
+  },
+  {
+    "title": "SQL: Rank rows with ROW_NUMBER()",
+    "lang": "sql",
+    "code": "SELECT name, salary,\n  ROW_NUMBER() OVER (ORDER BY salary DESC) AS rank\nFROM employees;",
+    "caption": "Window functions add ranking without grouping your rows. Very popular in interviews.",
+    "hashtags": "#sql #windowfunctions #rownumber #database #interviewquestions"
+  },
+  {
+    "title": "SQL: Search text with LIKE",
+    "lang": "sql",
+    "code": "SELECT *\nFROM users\nWHERE name LIKE 'Da%';",
+    "caption": "% matches any number of characters. Use LIKE for simple text searches and prefix matching.",
+    "hashtags": "#sql #like #sqlqueries #database #backend"
+  },
+  {
+    "title": "SQL: Filter by date range",
+    "lang": "sql",
+    "code": "SELECT *\nFROM orders\nWHERE created_at BETWEEN '2026-01-01' AND '2026-01-31';",
+    "caption": "BETWEEN is inclusive and makes date and number range filters easy to read.",
+    "hashtags": "#sql #sqlqueries #dates #database #backend"
+  },
+  {
+    "title": "SQL: Delete duplicates but keep one",
+    "lang": "sql",
+    "code": "DELETE FROM users\nWHERE id NOT IN (\n  SELECT MIN(id)\n  FROM users\n  GROUP BY email\n);",
+    "caption": "Keep the smallest id for each email and delete the rest. Always test with SELECT first and take a backup.",
+    "hashtags": "#sql #deleteduplicates #database #backend #interviewquestions"
+  },
+  {
+    "title": "CSS: Center anything with Flexbox",
     "lang": "css",
-    "code": ".heading {\n  font-size: clamp(\n    1.5rem,\n    4vw,\n    3rem\n  );\n}",
-    "caption": "CSS clamp() creates fluid typography without multiple media queries. It sets a minimum, preferred, and maximum font size.",
-    "hashtags": "#css #frontend #webdesign #responsivewebdesign #coding"
+    "code": ".box {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n}",
+    "caption": "Three lines of Flexbox center content both horizontally and vertically. A must-know trick.",
+    "hashtags": "#css #flexbox #frontend #webdesign #coding"
   },
   {
-    "title": "Git: Temporarily save your changes",
+    "title": "CSS: Responsive grid in 3 lines",
+    "lang": "css",
+    "code": ".grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 16px;\n}",
+    "caption": "auto-fit with minmax() creates a responsive card layout with no media queries.",
+    "hashtags": "#css #cssgrid #responsivedesign #frontend #webdev"
+  },
+  {
+    "title": "CSS: Use CSS variables",
+    "lang": "css",
+    "code": ":root {\n  --primary: #4f46e5;\n}\n\n.button {\n  background: var(--primary);\n}",
+    "caption": "CSS variables let you change colors and sizes in one place. Perfect for themes and design systems.",
+    "hashtags": "#css #cssvariables #frontend #webdesign #coding"
+  },
+  {
+    "title": "CSS: Smooth hover effect",
+    "lang": "css",
+    "code": ".card {\n  transition: transform 0.3s ease;\n}\n\n.card:hover {\n  transform: translateY(-6px);\n}",
+    "caption": "A small transition makes your UI feel polished. Always animate transform instead of top or margin for better performance.",
+    "hashtags": "#css #animation #uidesign #frontend #webdev"
+  },
+  {
+    "title": "CSS: Keep image ratios with aspect-ratio",
+    "lang": "css",
+    "code": ".thumb {\n  aspect-ratio: 16 / 9;\n  width: 100%;\n  object-fit: cover;\n}",
+    "caption": "aspect-ratio keeps boxes and images in proportion at any size. No more padding hacks.",
+    "hashtags": "#css #aspectratio #responsivedesign #frontend #coding"
+  },
+  {
+    "title": "CSS: Sticky header",
+    "lang": "css",
+    "code": ".header {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n}",
+    "caption": "position: sticky keeps your header visible while scrolling. It works without any JavaScript.",
+    "hashtags": "#css #sticky #webdesign #frontend #coding"
+  },
+  {
+    "title": "CSS: Limit text to 2 lines",
+    "lang": "css",
+    "code": ".title {\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}",
+    "caption": "line-clamp truncates long text after a set number of lines and adds an ellipsis. Great for cards.",
+    "hashtags": "#css #lineclamp #frontend #webdesign #coding"
+  },
+  {
+    "title": "CSS: Dark mode with prefers-color-scheme",
+    "lang": "css",
+    "code": "@media (prefers-color-scheme: dark) {\n  body {\n    background: #111;\n    color: #eee;\n  }\n}",
+    "caption": "Respect the user's system theme with a single media query. Easy dark mode for any site.",
+    "hashtags": "#css #darkmode #frontend #webdesign #coding"
+  },
+  {
+    "title": "CSS: Smooth scrolling",
+    "lang": "css",
+    "code": "html {\n  scroll-behavior: smooth;\n}",
+    "caption": "One line makes anchor links scroll smoothly instead of jumping. Instant UX upgrade.",
+    "hashtags": "#css #scroll #frontend #webdesign #coding"
+  },
+  {
+    "title": "CSS: Style the odd rows with nth-child",
+    "lang": "css",
+    "code": "tr:nth-child(odd) {\n  background: #f3f4f6;\n}",
+    "caption": "nth-child selects elements by position. Use it for striped tables and repeating layouts.",
+    "hashtags": "#css #selectors #frontend #webdesign #coding"
+  },
+  {
+    "title": "Git: See a compact history",
     "lang": "bash",
-    "code": "# Save tracked and untracked changes\ngit stash push -u -m \"work in progress\"\n\n# View saved stashes\ngit stash list\n\n# Restore latest stash\ngit stash pop",
-    "caption": "Need to switch branches without committing unfinished work? Git stash temporarily saves your tracked and untracked changes so you can restore them later.",
-    "hashtags": "#git #github #gitcommands #developer #programming"
+    "code": "git log --oneline --graph --decorate",
+    "caption": "This shows your commit history in a short, visual format with branches. Much easier to read than the default log.",
+    "hashtags": "#git #gitcommands #github #developer #programming"
+  },
+  {
+    "title": "Git: Undo the last commit but keep changes",
+    "lang": "bash",
+    "code": "git reset --soft HEAD~1",
+    "caption": "A soft reset removes the last commit but keeps your code staged. Perfect when you committed too early.",
+    "hashtags": "#git #gitreset #gitcommands #developer #programming"
+  },
+  {
+    "title": "Git: Copy one commit with cherry-pick",
+    "lang": "bash",
+    "code": "git cherry-pick a1b2c3d",
+    "caption": "cherry-pick applies a single commit from another branch to your current one. Great for hotfixes.",
+    "hashtags": "#git #cherrypick #gitcommands #developer #github"
+  },
+  {
+    "title": "Git: Delete a local branch",
+    "lang": "bash",
+    "code": "git branch -d feature/login\n\n# Force delete\ngit branch -D feature/login",
+    "caption": "Use -d for merged branches and -D to force delete. Keep your repository clean.",
+    "hashtags": "#git #gitbranch #gitcommands #developer #programming"
+  },
+  {
+    "title": "Git: Check what you staged",
+    "lang": "bash",
+    "code": "git diff --staged",
+    "caption": "See exactly what will go into your next commit. A quick review that saves you from silly mistakes.",
+    "hashtags": "#git #gitdiff #gitcommands #developer #github"
+  },
+  {
+    "title": "Git: Fix your last commit message",
+    "lang": "bash",
+    "code": "git commit --amend -m \"Better commit message\"",
+    "caption": "--amend rewrites the latest commit. Avoid it on commits that are already pushed and shared.",
+    "hashtags": "#git #gitamend #gitcommands #developer #programming"
+  },
+  {
+    "title": "Linux: Search text inside files",
+    "lang": "bash",
+    "code": "grep -rn \"TODO\" ./src",
+    "caption": "grep -r searches every file in a folder and -n shows line numbers. A developer's best friend.",
+    "hashtags": "#linux #bash #grep #terminal #developer"
+  },
+  {
+    "title": "Linux: Find big files",
+    "lang": "bash",
+    "code": "find . -type f -size +100M",
+    "caption": "This lists every file larger than 100 MB in the current folder. Useful when your disk is full.",
+    "hashtags": "#linux #bash #terminal #devops #developer"
+  },
+  {
+    "title": "TypeScript: Define an interface",
+    "lang": "typescript",
+    "code": "interface User {\n  id: number;\n  name: string;\n  email?: string;\n}\n\nconst user: User = { id: 1, name: 'Datta' };",
+    "caption": "Interfaces describe the shape of your objects. The ? makes a property optional.",
+    "hashtags": "#typescript #interface #webdev #coding #programming"
+  },
+  {
+    "title": "TypeScript: Union types",
+    "lang": "typescript",
+    "code": "type Status = 'pending' | 'success' | 'error';\n\nlet current: Status = 'pending';",
+    "caption": "Union types limit a variable to specific values. They catch typos before your code even runs.",
+    "hashtags": "#typescript #uniontypes #webdev #coding #developer"
+  },
+  {
+    "title": "TypeScript: Generics in one example",
+    "lang": "typescript",
+    "code": "function first<T>(items: T[]): T {\n  return items[0];\n}\n\nconsole.log(first<number>([1, 2, 3]));",
+    "caption": "Generics let one function work with many types while staying type-safe.",
+    "hashtags": "#typescript #generics #webdev #coding #programming"
+  },
+  {
+    "title": "TypeScript: Partial<T>",
+    "lang": "typescript",
+    "code": "interface User {\n  name: string;\n  age: number;\n}\n\nconst update: Partial<User> = { age: 29 };",
+    "caption": "Partial<T> makes every property optional. Perfect for update and patch payloads.",
+    "hashtags": "#typescript #utilitytypes #webdev #coding #developer"
+  },
+  {
+    "title": "TypeScript: Pick<T, K>",
+    "lang": "typescript",
+    "code": "interface User {\n  id: number;\n  name: string;\n  password: string;\n}\n\ntype PublicUser = Pick<User, 'id' | 'name'>;",
+    "caption": "Pick selects only the properties you need from a type. Great for hiding sensitive fields.",
+    "hashtags": "#typescript #utilitytypes #pick #webdev #coding"
+  },
+  {
+    "title": "TypeScript: readonly properties",
+    "lang": "typescript",
+    "code": "interface Config {\n  readonly apiUrl: string;\n}\n\nconst config: Config = { apiUrl: '/api' };\n// config.apiUrl = '/new'; // Error",
+    "caption": "readonly stops a property from being changed after creation. It protects your important settings.",
+    "hashtags": "#typescript #readonly #webdev #coding #programming"
+  },
+  {
+    "title": "TypeScript: as const",
+    "lang": "typescript",
+    "code": "const roles = ['admin', 'user'] as const;\n\ntype Role = typeof roles[number];\n// 'admin' | 'user'",
+    "caption": "as const turns an array into literal types. You get a union type without writing it twice.",
+    "hashtags": "#typescript #asconst #webdev #coding #developer"
+  },
+  {
+    "title": "React: useState basics",
+    "lang": "javascript",
+    "code": "const [count, setCount] = useState(0);\n\n<button onClick={() => setCount(count + 1)}>\n  Clicked {count} times\n</button>",
+    "caption": "useState stores values that change over time. Every update re-renders the component.",
+    "hashtags": "#reactjs #usestate #hooks #frontend #webdev"
+  },
+  {
+    "title": "React: Fetch data with useEffect",
+    "lang": "javascript",
+    "code": "useEffect(() => {\n  fetch('/api/users')\n    .then(res => res.json())\n    .then(setUsers);\n}, []);",
+    "caption": "An empty dependency array runs the effect once when the component mounts. Perfect for initial data loading.",
+    "hashtags": "#reactjs #useeffect #hooks #frontend #webdev"
+  },
+  {
+    "title": "React: Conditional rendering",
+    "lang": "javascript",
+    "code": "{isLoading ? <Spinner /> : <UserList users={users} />}",
+    "caption": "Use the ternary operator to show different UI based on state. Clean and easy to read.",
+    "hashtags": "#reactjs #conditionalrendering #frontend #webdev #coding"
+  },
+  {
+    "title": "React: Always use keys in lists",
+    "lang": "javascript",
+    "code": "{users.map(user => (\n  <li key={user.id}>{user.name}</li>\n))}",
+    "caption": "Keys help React track which items changed. Use a stable unique id and avoid the array index.",
+    "hashtags": "#reactjs #keys #frontend #webdev #coding"
+  },
+  {
+    "title": "React: Build a custom hook",
+    "lang": "javascript",
+    "code": "function useToggle(initial = false) {\n  const [value, setValue] = useState(initial);\n  const toggle = () => setValue(v => !v);\n  return [value, toggle];\n}",
+    "caption": "Custom hooks let you reuse stateful logic across components. Name them with the use prefix.",
+    "hashtags": "#reactjs #customhooks #frontend #webdev #coding"
+  },
+  {
+    "title": "Docker: Run a container",
+    "lang": "bash",
+    "code": "docker run -d -p 8080:80 --name web nginx",
+    "caption": "-d runs it in the background and -p maps your port to the container. Your Nginx server is live in seconds.",
+    "hashtags": "#docker #devops #containers #developer #programming"
+  },
+  {
+    "title": "FastAPI: Your first endpoint",
+    "lang": "python",
+    "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get('/hello/{name}')\ndef hello(name: str):\n    return {'message': f'Hello {name}'}",
+    "caption": "FastAPI builds a fast API with automatic validation and docs. Run it and open /docs to test it.",
+    "hashtags": "#fastapi #python #api #backend #webdev"
+  },
+  {
+    "title": "Regex: Validate an email",
+    "lang": "python",
+    "code": "import re\n\npattern = r'^[\\w.-]+@[\\w.-]+\\.\\w+$'\nprint(bool(re.match(pattern, 'dev@mail.com')))\n# True",
+    "caption": "A simple regex for basic email validation. For production, also verify with a confirmation email.",
+    "hashtags": "#regex #python #pythontips #validation #coding"
+  },
+  {
+    "title": "Python: Virtual environment in 3 commands",
+    "lang": "bash",
+    "code": "python -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt",
+    "caption": "A virtual environment keeps each project's packages separate. On Windows, activate with venv\\Scripts\\activate.",
+    "hashtags": "#python #venv #pip #developer #programming"
+  },
+  {
+    "title": "Node.js: Create a simple server",
+    "lang": "javascript",
+    "code": "const http = require('http');\n\nhttp.createServer((req, res) => {\n  res.end('Hello from Node.js');\n}).listen(3000);",
+    "caption": "A working Node.js web server in just a few lines. This is the foundation of Express and NestJS.",
+    "hashtags": "#nodejs #javascript #backend #webdev #coding"
   }
 ]
